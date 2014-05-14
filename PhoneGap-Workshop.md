@@ -1,5 +1,3 @@
-# PhoneGap Workshop
-
 ## What you will learn:
 
 - How to use different local data storage strategies.
