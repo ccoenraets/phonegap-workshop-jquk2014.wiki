@@ -186,9 +186,13 @@
 
 ## Implement Facebook Login
 
-1. Copy openfb.js from phonegap-workshop-jquk2014/resources to conference/lib.
+1. Login to Facebook and create a Facebook application. Specify localhost:5000/oauthcallback.html as a valid OAuth Redirect URL.
 
-4. In index.html, add a script tag to include openfb.js:
+1. Copy openfb.js from phonegap-workshop-jquk2014/resources to conference/www/lib.
+
+1. Copy oauthcallback.html from phonegap-workshop-jquk2014/resources to conference/www.
+
+4. In index.html, add a script tag to include openfb.js (before app.js):
 
   ```
   <script src="lib/openfb.js"></script>
@@ -216,7 +220,14 @@ the following menu item:
   </ion-view>
   ```
 
-3. Open app.js, delete the search and browse routes, and add the following route:
+3. Open app.js, and initialize OpenFB in the config() function (first line):
+
+  ```
+  openFB.init('YOUR_FB_APP_ID'); // Defaults to sessionStorage for storing the Facebook token
+
+  ```
+
+4. Delete the search and browse routes, and add the following route:
 
   ```
   .state('app.login', {
