@@ -1,19 +1,18 @@
 ## Install Ionic
 
-1. Open a terminal window, make sure you are in the phonegap-workshop-jquk2014 directory,
-and install Ionic:
+1. Open a terminal window, and install Ionic:
 
   ```
   npm install -g ionic
   ```
 
-2. Create the project
+2. Make sure you are in the phonegap-workshop-jquk2014 directory, and create the project:
 
   ```
   ionic start conference
   ```
 
-3. Navigate to the project directory
+3. Navigate to the conference directory
 
   ```
   cd conference
@@ -47,7 +46,7 @@ and install Ionic:
   </ion-item>
   ```
 
-2. Rename playlists.html to sessions.html and implement it as follows:
+2. In the templates folder, rename playlists.html to sessions.html, and implement the template as follows:
 
   ```
   <ion-view title="Sessions">
@@ -78,7 +77,7 @@ and install Ionic:
   })
   ```
 
-4. Modify the fallback router to default to the list of sessions:
+4. Modify the fallback route to default to the list of sessions:
 
   ```
   $urlRouterProvider.otherwise('/app/sessions');
@@ -94,7 +93,7 @@ and install Ionic:
   });
   ```
 
-3. In index.html, add a script tag to include angular-resource.min.js (right after ionic-bundle.js):
+3. services.js uses the Angular resource module: in index.html, add a script tag to include angular-resource.min.js (right after ionic-bundle.js):
 
   ```
   <script src="lib/ionic/js/angular/angular-resource.min.js"></script>
@@ -116,7 +115,7 @@ and install Ionic:
 
   ```
   .controller('SessionsCtrl', function($scope, Session) {
-    $scope.sessions = Session.query();
+      $scope.sessions = Session.query();
   })
   ```
 
@@ -129,11 +128,8 @@ and install Ionic:
 
   ```
   <ion-view title="Session">
-
       <ion-content class="has-header">
-
           <div class="list card">
-
               <div class="item">
                   <h3>{{session.time}}</h3>
                   <h2>{{session.title}}</h2>
@@ -143,7 +139,6 @@ and install Ionic:
               <div class="item item-body">
                   <p>{{session.description}}</p>
               </div>
-
               <div class="item tabs tabs-secondary tabs-icon-left">
                   <a class="tab-item" href="#">
                       <i class="icon ion-thumbsup"></i>
@@ -158,11 +153,8 @@ and install Ionic:
                       Share
                   </a>
               </div>
-
           </div>
-
       </ion-content>
-
   </ion-view>
   ```
 
@@ -194,6 +186,14 @@ and install Ionic:
 
 ## Implement Facebook Login
 
+1. Copy openfb.js from phonegap-workshop-jquk2014/resources to conference/lib.
+
+4. In index.html, add a script tag to include openfb.js:
+
+  ```
+  <script src="lib/openfb.js"></script>
+  ```
+
 1. Open www/templates/menu.html, delete the Search and Browse menu items, and add
 the following menu item:
 
@@ -220,13 +220,13 @@ the following menu item:
 
   ```
   .state('app.login', {
-    url: "/login",
-    views: {
-        'menuContent' :{
-            templateUrl: "templates/login.html",
-            controller: "LoginCtrl"
-        }
-    }
+      url: "/login",
+      views: {
+          'menuContent' :{
+              templateUrl: "templates/login.html",
+              controller: "LoginCtrl"
+          }
+      }
   })
   ```
 
@@ -250,7 +250,7 @@ the following menu item:
 
 
 
-## Display the Profile
+## Display the User Profile
 
 1. Open www/templates/menu.html, and add
 the following menu item:
@@ -261,7 +261,7 @@ the following menu item:
   </ion-item>
   ```
 
-2. in the templates folder, create a new file name profile.html and implement it as follows:
+2. In the templates folder, create a new file named profile.html and implement it as follows:
 
   ```
   <ion-view title="Profile">
@@ -279,7 +279,7 @@ the following menu item:
   </ion-view>
   ```
 
-3. Open app.js, delete the search and browse routes, and add the following route:
+3. Open app.js, and add the following route:
 
   ```
   .state('app.profile', {
@@ -293,7 +293,7 @@ the following menu item:
   })
   ```
 
-4. Open js/controllers.js, and add the following controller:
+4. Open controllers.js, and add the following controller:
 
   ```
   .controller('ProfileCtrl', function($scope, $q) {
