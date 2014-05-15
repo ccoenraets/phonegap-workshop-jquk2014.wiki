@@ -715,7 +715,9 @@ In this section, we add the ability to tag an employee with his/her location inf
 
 
 1. Add the geolocaton plugin to your project
-[bash]cordova plugin add org.apache.cordova.geolocation[/bash]
+  ```
+  cordova plugin add org.apache.cordova.geolocation
+  ```
 
 1. In index.html, add the following list item to the employee-tpl template:
 
@@ -764,7 +766,9 @@ In this section, we use the Cordova Contacts API to provide the user with the ab
 
 
 1. Add the contacts plugin to your project
-[bash]cordova plugin add org.apache.cordova.contacts[/bash]
+  ```
+  cordova plugin add org.apache.cordova.contacts
+  ```
 
 1. In index.html, add the following list item to the employee template:
 
