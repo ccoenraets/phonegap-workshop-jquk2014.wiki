@@ -473,7 +473,7 @@ It's time to provide the application with some structure. If we keep adding all 
 
 ### Step 2: Create the EmployeeListView
 
-Create a file named EnployeeListView.js in the js directory, and define it as follows:
+Create a file named EmployeeListView.js in the js directory, and define it as follows:
 
   ```
   var EmployeeListView = function () {
